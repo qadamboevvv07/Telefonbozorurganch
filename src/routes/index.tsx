@@ -23,7 +23,6 @@ import { useLanguage } from "@/components/site/LanguageSelector";
 import { useAnnouncements } from "../lib/announcements-store";
 import logoImg from "../../public/logo.jpg";
 
-// Dinamik Banner slaydlar to'plami
 const HERO_BANNERS = [
   {
     id: 1,
@@ -67,7 +66,6 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-// рџ•’ Toshkent vaqti (Asia/Tashkent UTC+5) bo'yicha sana va vaqtni formatlash funksiyasi
 function formatTashkentDateTime(dateStr?: string) {
   if (!dateStr) return "";
   const dateObj = new Date(dateStr);
@@ -100,10 +98,7 @@ function Index() {
   const { t } = useLanguage();
   const featured = products.slice(0, 4);
 
-  // Faqat faol e'lonlarni saralab olish
   const activeAnnouncements = announcements.filter((a) => a.isActive);
-
-  // E'lonlar slider scroll integratsiyasi
   const announcementsScrollRef = useRef<HTMLDivElement>(null);
 
   const scrollAnnouncements = (direction: "left" | "right") => {
@@ -113,7 +108,6 @@ function Index() {
     }
   };
 
-  // Dinamik Banner uchun State va Effekt
   const [currentSlide, setCurrentSlide] = useState(0);
 
   useEffect(() => {
@@ -141,7 +135,7 @@ function Index() {
               {t("heroBadge")}
             </span>
             <h1 className="mt-6 font-display text-4xl sm:text-5xl md:text-6xl font-bold leading-[1.05]">
-              Telefon Bozor ”{" "}
+              Telefon Bozor{" "}
               <span className="text-brand text-glow">{t("heroTitleHighlight")}</span>
             </h1>
             <p className="mt-5 max-w-xl text-base md:text-lg text-muted-foreground">
@@ -214,7 +208,6 @@ function Index() {
           </div>
         </div>
 
-        {/* --- DINAMIK BANNER --- */}
         <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8 py-4">
           <div className="relative rounded-3xl border border-brand/30 bg-card/40 backdrop-blur-xl p-6 md:p-10 shadow-2xl overflow-hidden">
             <div className="absolute -top-24 -right-24 h-80 w-80 rounded-full bg-brand/15 blur-3xl pointer-events-none" />
@@ -234,7 +227,7 @@ function Index() {
 
                 <div className="space-y-2">
                   <h2 className="font-display text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-foreground leading-tight">
-                    {banner.title} ” <br />
+                    {banner.title} <br />
                     <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand via-amber-300 to-yellow-500">
                       {banner.highlight}
                     </span>
@@ -322,7 +315,6 @@ function Index() {
         </div>
       </section>
 
-      {/* --- рџ“ў E'LONLAR VA YANGILIKLAR BO'LIMI --- */}
       {activeAnnouncements.length > 0 && (
         <section className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8 py-8">
           <div className="flex items-center justify-between mb-6">
@@ -331,7 +323,7 @@ function Index() {
                 <Megaphone className="h-5 w-5 animate-bounce" />
               </div>
               <div>
-                <div className="text-xs uppercase tracking-[0.2em] text-brand/80">” Rasmiy e'lonlar</div>
+                <div className="text-xs uppercase tracking-[0.2em] text-brand/80">Rasmiy e'lonlar</div>
                 <h2 className="font-display text-2xl md:text-3xl font-bold">So'nggi yangilik va vakansiyalar</h2>
               </div>
             </div>
@@ -354,7 +346,6 @@ function Index() {
             </div>
           </div>
 
-          {/* Slayder ro'yxati */}
           <div
             ref={announcementsScrollRef}
             className="flex gap-4 overflow-x-auto scrollbar-none scroll-smooth pb-2"
@@ -376,13 +367,12 @@ function Index() {
                       }`}
                     >
                       {item.type === "job"
-                        ? "рџ’ј Bo'sh ish o'rni"
+                        ? "Bo'sh ish o'rni"
                         : item.type === "promo"
-                        ? "рџ”Ґ Aksiya"
-                        : "в„№пёЏ Ma'lumot"}
+                        ? "Aksiya"
+                        : "Ma'lumot"}
                     </span>
 
-                    {/* рџ•’ Toshkent vaqti va sanasi ” YAQQL SARIQ NURLI BLOK */}
                     <div className="flex items-center gap-1.5 text-xs font-bold font-mono bg-brand/20 text-brand px-3 py-1.5 rounded-xl border border-brand/40 shadow-[0_0_12px_rgba(234,179,8,0.25)]">
                       <Clock className="h-3.5 w-3.5 text-brand animate-pulse" />
                       <span>{formatTashkentDateTime(item.date)}</span>
@@ -403,11 +393,10 @@ function Index() {
         </section>
       )}
 
-      {/* --- KATEGORIYALAR BO'LIMI --- */}
       <section className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8 py-16">
         <div className="flex items-end justify-between mb-8">
           <div>
-            <div className="text-xs uppercase tracking-[0.2em] text-brand/80">” {t("secCatalog")}</div>
+            <div className="text-xs uppercase tracking-[0.2em] text-brand/80">{t("secCatalog")}</div>
             <h2 className="mt-2 font-display text-3xl md:text-4xl font-bold">{t("secCategories")}</h2>
             <p className="mt-2 text-muted-foreground">{t("secCatSub")}</p>
           </div>
@@ -439,11 +428,10 @@ function Index() {
         </div>
       </section>
 
-      {/* --- OMMABOP MAHSULOTLAR BO'LIMI --- */}
       <section className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8 py-8">
         <div className="flex items-end justify-between mb-8">
           <div>
-            <div className="text-xs uppercase tracking-[0.2em] text-brand/80">” {t("secTopSelection")}</div>
+            <div className="text-xs uppercase tracking-[0.2em] text-brand/80">{t("secTopSelection")}</div>
             <h2 className="mt-2 font-display text-3xl md:text-4xl font-bold">{t("secPopularProducts")}</h2>
             <p className="mt-2 text-muted-foreground">{t("secPopularSub")}</p>
           </div>
@@ -489,12 +477,11 @@ function Index() {
         </div>
       </section>
 
-      {/* --- AFZALLIKLAR BO'LIMI --- */}
       <section className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8 py-16">
         <div className="relative gradient-border overflow-hidden rounded-3xl border border-border bg-card/60 p-8 md:p-12 backdrop-blur-sm">
           <div className="absolute -top-24 left-1/2 h-64 w-64 -translate-x-1/2 rounded-full bg-brand/20 blur-3xl" />
           <div className="relative">
-            <div className="text-center text-xs uppercase tracking-[0.25em] text-brand/80">” {t("secChooseUs")}</div>
+            <div className="text-center text-xs uppercase tracking-[0.25em] text-brand/80">{t("secChooseUs")}</div>
             <h2 className="mt-2 font-display text-3xl md:text-4xl font-bold text-center">{t("secWhyChooseTitle")}</h2>
             <div className="mt-10 grid gap-8 sm:grid-cols-2 md:grid-cols-4">
               {[
@@ -516,11 +503,10 @@ function Index() {
         </div>
       </section>
 
-      {/* --- FILIALLAR BO'LIMI --- */}
       <section className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8 py-16">
         <div className="flex items-end justify-between mb-8">
           <div>
-            <div className="text-xs uppercase tracking-[0.2em] text-brand/80">” {t("secLocations")}</div>
+            <div className="text-xs uppercase tracking-[0.2em] text-brand/80">{t("secLocations")}</div>
             <h2 className="mt-2 font-display text-3xl md:text-4xl font-bold">{t("secOurBranches")}</h2>
           </div>
           <Link to="/branches" className="text-sm text-brand hover:underline">{t("btnMore")}</Link>
@@ -552,4 +538,3 @@ function Index() {
     </SiteShell>
   );
 }
-
